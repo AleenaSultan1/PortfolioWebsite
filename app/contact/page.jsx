@@ -6,7 +6,7 @@ export const metadata = { title: "Contact" };
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <PageHeader
         title="Contact"
         intro="The best way to reach me is by email. I'm happy to talk about research, collaborations, or projects."
@@ -16,7 +16,7 @@ export default function ContactPage() {
         {site.email && (
           <a
             href={`mailto:${site.email}`}
-            className="link-underline font-serif text-2xl font-medium"
+            className="link-underline text-2xl font-bold text-highlight"
           >
             {site.email}
           </a>

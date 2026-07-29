@@ -10,18 +10,25 @@
   --background: #fafaf9; /* warm off-white */
   --foreground: #1c1917; /* near-black */
   --muted: #78716c; /* stone-500 */
-  --border: #e7e5e4; /* stone-200 */
+  --border: #dcd9d6; /* warm hairline */
   --accent: #1c1917;
   --card: #ffffff;
+
+  /* --- ACCENT (beige / warm sand). Change these two lines to re-tint. --- */
+  --highlight: #9c7548; /* beige accent */
+  --highlight-soft: #f1e9df; /* faint sand tint */
 }
 
 .dark {
   --background: #0c0a09; /* near-black */
   --foreground: #f5f5f4; /* off-white */
   --muted: #a8a29e; /* stone-400 */
-  --border: #292524; /* stone-800 */
+  --border: #33302c; /* warm hairline (dark) */
   --accent: #f5f5f4;
   --card: #131110;
+
+  --highlight: #cbab82; /* lighter beige for dark bg */
+  --highlight-soft: #26201a;
 }
 
 @theme inline {
@@ -31,8 +38,10 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-card: var(--card);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: Arial, Helvetica, sans-serif;
 }
 
 html {
@@ -47,14 +56,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Subtle link underline animation used across the site. */
+/* Clickable text is always underlined — never a boxed button. */
 .link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.3s ease;
+  text-decoration: underline;
+  text-decoration-color: var(--highlight);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-thickness 0.15s ease;
 }
 .link-underline:hover {
-  background-size: 100% 1px;
+  text-decoration-thickness: 2px;
 }

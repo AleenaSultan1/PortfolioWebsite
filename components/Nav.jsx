@@ -23,10 +23,10 @@ export default function Nav() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link
           href="/"
-          className="font-serif text-lg font-medium tracking-tight"
+          className="text-lg font-bold tracking-tight"
           onClick={() => setOpen(false)}
         >
           {site.name}
@@ -71,7 +71,7 @@ export default function Nav() {
       {/* Mobile menu */}
       {open && (
         <nav className="border-t border-border md:hidden">
-          <div className="mx-auto flex max-w-3xl flex-col px-6 py-2">
+          <div className="mx-auto flex max-w-6xl flex-col px-6 py-2">
             {links.map((l) => (
               <Link
                 key={l.href}

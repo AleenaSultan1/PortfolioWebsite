@@ -5,7 +5,7 @@ export const metadata = { title: "Projects" };
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <PageHeader
         title="Coding Projects"
         intro="Selected things I've designed and built — tools, experiments, and applications."
@@ -22,15 +22,15 @@ export default function ProjectsPage() {
               <img
                 src={p.image}
                 alt={p.title}
-                className="aspect-video w-full rounded-md border border-border object-cover"
+                className="aspect-video w-full border border-border object-cover"
               />
             ) : (
-              <div className="hidden aspect-video w-full rounded-md border border-dashed border-border sm:block" />
+              <div className="hidden aspect-video w-full border border-dashed border-border sm:block" />
             )}
 
             <div>
               <div className="flex items-baseline justify-between gap-4">
-                <h2 className="font-serif text-xl font-medium">{p.title}</h2>
+                <h2 className="text-xl font-bold tracking-tight">{p.title}</h2>
                 <span className="flex-none text-sm text-muted">{p.year}</span>
               </div>
               <p className="mt-2 leading-relaxed text-foreground/90">
@@ -38,16 +38,9 @@ export default function ProjectsPage() {
               </p>
 
               {p.tags?.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+                <p className="mt-3 text-xs uppercase tracking-wide text-muted">
+                  {p.tags.join(" · ")}
+                </p>
               )}
 
               {p.links?.length > 0 && (
@@ -58,7 +51,7 @@ export default function ProjectsPage() {
                       href={l.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="link-underline text-sm font-medium"
+                      className="link-underline text-sm font-medium text-highlight"
                     >
                       {l.label} →
                     </a>

@@ -1,7 +1,7 @@
 export default function PageHeader({ title, intro }) {
   return (
     <header className="mb-12">
-      <h1 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
+      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
         {title}
       </h1>
       {intro && (

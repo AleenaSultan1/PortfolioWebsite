@@ -5,7 +5,7 @@ export const metadata = { title: "Writing" };
 
 export default function WritingPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <PageHeader
         title="Writing"
         intro="Essays, articles, and other pieces I've written."
@@ -24,7 +24,7 @@ export default function WritingPage() {
               className={`group block py-6 ${w.href ? "cursor-pointer" : ""}`}
             >
               <div className="flex items-baseline justify-between gap-4">
-                <h2 className="font-serif text-lg font-medium">
+                <h2 className="text-lg font-bold tracking-tight">
                   <span className={w.href ? "link-underline" : ""}>
                     {w.title}
                   </span>
