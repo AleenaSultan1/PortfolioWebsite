@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* --------------------------------------------------------------------------
-   Design tokens — a quiet, editorial, neutral palette (light + dark).
+   Design tokens: a quiet, editorial, neutral palette (light + dark).
    -------------------------------------------------------------------------- */
 :root {
   --background: #fafaf9; /* warm off-white */
@@ -40,23 +40,23 @@
   --color-card: var(--card);
   --color-highlight: var(--highlight);
   --color-highlight-soft: var(--highlight-soft);
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-serif: Arial, Helvetica, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
-}
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Clickable text is always underlined — never a boxed button. */
+/* Clickable text is always underlined, never a boxed button. */
 .link-underline {
   text-decoration: underline;
   text-decoration-color: var(--highlight);
@@ -66,4 +66,12 @@ body {
 }
 .link-underline:hover {
   text-decoration-thickness: 2px;
+}
+
+/* Metadata: dates, years, venues, status labels, nav. */
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  color: var(--muted);
 }

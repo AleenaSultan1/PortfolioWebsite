@@ -1,73 +1,63 @@
 import PageHeader from "@/components/PageHeader";
-import { research, researchIntro } from "@/lib/content";
+import LinkRow from "@/components/LinkRow";
+import { research, researchIntro, site } from "@/lib/content";
 
-export const metadata = { title: "Research" };
+export const metadata = { title: "Research", description: researchIntro };
+
+// Bold the site owner's name wherever it appears in an author list.
+function Authors({ authors }) {
+  const me = site.citationName;
+  if (!me || !authors.includes(me)) return authors;
+  const [before, ...rest] = authors.split(me);
+  return (
+    <>
+      {before}
+      <strong className="font-semibold">{me}</strong>
+      {rest.join(me)}
+    </>
+  );
+}
+
+function Citation({ o }) {
+  return (
+    <li>
+      <Authors authors={o.authors} />{" "}
+      {o.title && <>“{o.title}.” </>}
+      {o.type && <>{o.type}, </>}
+      <span className="meta text-foreground/80">{o.venue}</span>,{" "}
+      <span className="meta text-foreground/80">{o.year}</span>.{" "}
+      {o.status && <span className="meta">[{o.status}]</span>}{" "}
+      <LinkRow links={o.links} />
+    </li>
+  );
+}
 
 export default function ResearchPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
+    <div className="mx-auto max-w-3xl px-5 py-12">
       <PageHeader title="Research" intro={researchIntro} />
 
-      <div className="space-y-16">
+      <div className="space-y-12">
         {research.map((r, i) => (
-          <article
-            key={i}
-            className="grid gap-6 border-t border-border pt-8 md:grid-cols-[minmax(0,220px)_1fr] md:gap-10"
-          >
-            {/* Meta column */}
-            <div className="md:pt-1">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-highlight">
-                {r.status}
-              </p>
-              {r.period && (
-                <p className="mt-2 text-sm text-muted">{r.period}</p>
-              )}
-              {r.context && (
-                <p className="mt-2 text-sm text-muted">{r.context}</p>
-              )}
+          <article key={i}>
+            <h2 className="text-xl font-semibold leading-snug">{r.title}</h2>
+            <p className="meta mt-1">
+              {[r.status, r.period, r.context].filter(Boolean).join(" · ")}
+            </p>
+
+            <div className="mt-3 space-y-4">
+              {r.body.map((p, j) => (
+                <p key={j}>{p}</p>
+              ))}
             </div>
 
-            {/* Body column */}
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight">
-                {r.title}
-              </h2>
-
-              <div className="mt-4 max-w-2xl space-y-4 leading-relaxed text-foreground/90">
-                {r.body.map((p, j) => (
-                  <p key={j}>{p}</p>
+            {r.outputs?.length > 0 && (
+              <ul className="mt-4 space-y-2 border-l border-border pl-4 text-[0.95em]">
+                {r.outputs.map((o, k) => (
+                  <Citation key={k} o={o} />
                 ))}
-              </div>
-
-              {r.outputs?.length > 0 && (
-                <div className="mt-6">
-                  <p className="text-xs uppercase tracking-widest text-muted">
-                    Papers & talks
-                  </p>
-                  <ul className="mt-3 space-y-2">
-                    {r.outputs.map((o, k) => (
-                      <li
-                        key={k}
-                        className="max-w-2xl border-l-2 border-highlight/40 pl-3 text-sm leading-relaxed text-foreground/90"
-                      >
-                        {o.href ? (
-                          <a
-                            href={o.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="link-underline"
-                          >
-                            {o.label}
-                          </a>
-                        ) : (
-                          o.label
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
+              </ul>
+            )}
           </article>
         ))}
       </div>

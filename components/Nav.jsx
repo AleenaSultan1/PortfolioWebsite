@@ -2,91 +2,49 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 import { site } from "@/lib/content";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
-  { href: "/", label: "About" },
-  { href: "/projects", label: "Projects" },
-  { href: "/research", label: "Research" },
-  { href: "/writing", label: "Writing" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "about" },
+  { href: "/research", label: "research" },
+  { href: "/projects", label: "projects" },
+  { href: "/writing", label: "writing" },
+  { href: "/contact", label: "contact" },
 ];
 
 export default function Nav() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
   const isActive = (href) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link
-          href="/"
-          className="text-lg font-bold tracking-tight"
-          onClick={() => setOpen(false)}
-        >
+    <header className="border-b border-border">
+      <div className="mx-auto flex max-w-3xl flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-5 py-4">
+        <Link href="/" className="font-semibold">
           {site.name}
         </Link>
-
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="meta flex flex-wrap items-baseline gap-x-4 gap-y-1">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`text-sm transition-colors hover:text-foreground ${
-                isActive(l.href) ? "text-foreground" : "text-muted"
-              }`}
+              aria-current={isActive(l.href) ? "page" : undefined}
+              className={
+                isActive(l.href)
+                  ? "text-foreground underline decoration-highlight underline-offset-4"
+                  : "hover:text-foreground"
+              }
             >
               {l.label}
             </Link>
           ))}
+          <span className="text-border" aria-hidden>
+            |
+          </span>
           <ThemeToggle />
         </nav>
-
-        {/* Mobile controls */}
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
-          <button
-            aria-label="Toggle menu"
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="rounded-md p-2 text-muted hover:text-foreground"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-              {open ? (
-                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-              )}
-            </svg>
-          </button>
-        </div>
       </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <nav className="border-t border-border md:hidden">
-          <div className="mx-auto flex max-w-6xl flex-col px-6 py-2">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className={`py-2 text-sm ${
-                  isActive(l.href) ? "text-foreground" : "text-muted"
-                }`}
-              >
-                {l.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
-      )}
     </header>
   );
 }

@@ -1,67 +1,61 @@
 import PageHeader from "@/components/PageHeader";
+import LinkRow from "@/components/LinkRow";
 import { projects } from "@/lib/content";
 
-export const metadata = { title: "Projects" };
+const intro =
+  "Selected things I've designed and built: tools, experiments, and applications.";
+
+export const metadata = { title: "Projects", description: intro };
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
-      <PageHeader
-        title="Coding Projects"
-        intro="Selected things I've designed and built — tools, experiments, and applications."
-      />
+    <div className="mx-auto max-w-3xl px-5 py-12">
+      <PageHeader title="Coding Projects" intro={intro} />
 
-      <div className="space-y-12">
+      <ol className="space-y-10">
         {projects.map((p, i) => (
-          <article
+          <li
             key={i}
-            className="grid gap-5 border-t border-border pt-8 sm:grid-cols-[1fr_2fr]"
+            className="grid gap-x-5 gap-y-1 sm:grid-cols-[7.5rem_1fr]"
           >
-            {p.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={p.image}
-                alt={p.title}
-                className="aspect-video w-full border border-border object-cover"
-              />
-            ) : (
-              <div className="hidden aspect-video w-full border border-dashed border-border sm:block" />
-            )}
+            <span className="meta pt-[0.35em]">{p.year}</span>
 
             <div>
-              <div className="flex items-baseline justify-between gap-4">
-                <h2 className="text-xl font-bold tracking-tight">{p.title}</h2>
-                <span className="flex-none text-sm text-muted">{p.year}</span>
-              </div>
-              <p className="mt-2 leading-relaxed text-foreground/90">
-                {p.description}
-              </p>
+              <h2 className="text-lg font-semibold">{p.title}</h2>
+              {p.summary && <p className="text-foreground/85">{p.summary}</p>}
+              <LinkRow links={p.links} className="mt-1 block" />
 
-              {p.tags?.length > 0 && (
-                <p className="mt-3 text-xs uppercase tracking-wide text-muted">
-                  {p.tags.join(" · ")}
-                </p>
+              {p.image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  loading="lazy"
+                  className="mt-3 w-full max-w-md border border-border"
+                />
               )}
 
-              {p.links?.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-4">
-                  {p.links.map((l) => (
-                    <a
-                      key={l.href}
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-underline text-sm font-medium text-highlight"
-                    >
-                      {l.label} →
-                    </a>
+              {p.description?.length > 0 && (
+                <div className="mt-3 space-y-3">
+                  {p.description.map((para, j) => (
+                    <p key={j}>{para}</p>
                   ))}
                 </div>
               )}
+
+              {p.collaborators && (
+                <p className="mt-2 italic text-foreground/80">
+                  {p.collaborators}
+                </p>
+              )}
+
+              {p.tags?.length > 0 && (
+                <p className="meta mt-2">{p.tags.join(", ")}</p>
+              )}
             </div>
-          </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }
