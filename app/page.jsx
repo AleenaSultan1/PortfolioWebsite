@@ -12,7 +12,7 @@ function formatNewsDate(d) {
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-[1800px] px-4 py-5 sm:px-6">
+    <div className="mx-auto max-w-[1320px] px-6 py-8 sm:px-10">
       <h1 className="text-4xl font-semibold text-highlight">{site.name}</h1>
       {about.tagline && (
         <p className="mt-2 text-foreground/85">{about.tagline}</p>

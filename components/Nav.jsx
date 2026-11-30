@@ -20,7 +20,7 @@ export default function Nav() {
 
   return (
     <header className="border-b border-border">
-      <div className="mx-auto flex max-w-[1800px] flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-4 py-2 sm:px-6">
+      <div className="mx-auto flex max-w-[1320px] flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-6 py-3 sm:px-10">
         <Link href="/" className="font-semibold text-highlight">
           {site.name}
         </Link>

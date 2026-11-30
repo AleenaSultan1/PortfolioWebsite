@@ -40,7 +40,7 @@ function Citation({ o }) {
 
 export default function ResearchPage() {
   return (
-    <div className="mx-auto max-w-[1800px] px-4 py-5 sm:px-6">
+    <div className="mx-auto max-w-[1320px] px-6 py-8 sm:px-10">
       <PageHeader title="Research" intro={researchIntro} />
 
       <div className="space-y-6">
