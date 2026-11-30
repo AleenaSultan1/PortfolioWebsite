@@ -38,13 +38,18 @@ export default function ProjectsPage() {
               <LinkRow links={p.links} className="mt-1 block" />
 
               {p.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  loading="lazy"
-                  className="mt-3 w-full max-w-md border border-border"
-                />
+                <figure className="mt-3 max-w-md">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.image}
+                    alt={p.imageCaption || p.title}
+                    loading="lazy"
+                    className="w-full border border-border"
+                  />
+                  {p.imageCaption && (
+                    <figcaption className="meta mt-1">{p.imageCaption}</figcaption>
+                  )}
+                </figure>
               )}
 
               {p.description?.length > 0 && (
