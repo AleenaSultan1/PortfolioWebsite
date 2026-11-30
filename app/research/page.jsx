@@ -22,8 +22,8 @@ function Citation({ o }) {
   return (
     <li>
       <Authors authors={o.authors} />{" "}
+      {o.type && <span className="meta">{o.type}. </span>}
       {o.title && <>“{o.title}.” </>}
-      {o.type && <>{o.type}, </>}
       <span className="meta text-foreground/80">{o.venue}</span>,{" "}
       <span className="meta text-foreground/80">{o.year}</span>.{" "}
       {o.status && <span className="meta">[{o.status}]</span>}{" "}
@@ -52,7 +52,7 @@ export default function ResearchPage() {
             </div>
 
             {r.outputs?.length > 0 && (
-              <ul className="mt-4 space-y-2 border-l border-border pl-4 text-[0.95em]">
+              <ul className="mt-4 space-y-3 border-l border-border pl-4 text-[0.95em]">
                 {r.outputs.map((o, k) => (
                   <Citation key={k} o={o} />
                 ))}
