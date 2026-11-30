@@ -10,7 +10,7 @@ export const metadata = { title: "Projects", description: intro };
 export default function ProjectsPage() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-12">
-      <PageHeader title="Coding Projects" intro={intro} />
+      <PageHeader title="Projects" intro={intro} />
 
       <ol className="space-y-10">
         {projects.map((p, i) => (
