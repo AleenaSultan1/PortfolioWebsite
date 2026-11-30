@@ -1,5 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import LinkRow from "@/components/LinkRow";
+import { slugify } from "@/lib/slug";
 import { research, researchIntro, site } from "@/lib/content";
 
 export const metadata = { title: "Research", description: researchIntro };
@@ -44,7 +45,7 @@ export default function ResearchPage() {
 
       <div className="space-y-12">
         {research.map((r, i) => (
-          <article key={i}>
+          <article key={i} id={slugify(r.title)} className="scroll-mt-24">
             <h2 className="text-xl font-semibold leading-snug">{r.title}</h2>
             <p className="meta mt-1">
               {[r.status, r.period, r.context].filter(Boolean).join(" · ")}

@@ -1,6 +1,7 @@
 import PageHeader from "@/components/PageHeader";
 import LinkRow from "@/components/LinkRow";
 import { projects } from "@/lib/content";
+import { slugify } from "@/lib/slug";
 
 const intro =
   "Selected things I've designed and built: tools, experiments, and applications.";
@@ -16,7 +17,8 @@ export default function ProjectsPage() {
         {projects.map((p, i) => (
           <li
             key={i}
-            className="grid gap-x-5 gap-y-1 sm:grid-cols-[7.5rem_1fr]"
+            id={slugify(p.title)}
+            className="scroll-mt-24 grid gap-x-5 gap-y-1 sm:grid-cols-[7.5rem_1fr]"
           >
             <span className="meta pt-[0.35em]">{p.year}</span>
 

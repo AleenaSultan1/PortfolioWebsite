@@ -1,5 +1,6 @@
-import { about, news, site } from "@/lib/content";
+import { about, highlights, news, site } from "@/lib/content";
 import SocialLinks from "@/components/SocialLinks";
+import HighlightsMarquee from "@/components/HighlightsMarquee";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -16,6 +17,8 @@ export default function HomePage() {
       {about.tagline && (
         <p className="mt-2 text-foreground/85">{about.tagline}</p>
       )}
+
+      <HighlightsMarquee items={highlights} />
 
       <section className="mt-8 grid gap-6 md:grid-cols-[440px_1fr] md:gap-12">
         <div>
