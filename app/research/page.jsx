@@ -24,8 +24,13 @@ function Citation({ o }) {
       <Authors authors={o.authors} />{" "}
       {o.type && <span className="meta">{o.type}. </span>}
       {o.title && <>“{o.title}.” </>}
-      <span className="meta text-foreground/80">{o.venue}</span>,{" "}
-      <span className="meta text-foreground/80">{o.year}</span>.{" "}
+      {[o.venue, o.year].filter(Boolean).map((v, n) => (
+        <span key={n}>
+          {n > 0 && ", "}
+          <span className="meta text-foreground/80">{v}</span>
+        </span>
+      ))}
+      {(o.venue || o.year) && ". "}
       {o.status && <span className="meta">[{o.status}]</span>}{" "}
       <LinkRow links={o.links} />
     </li>

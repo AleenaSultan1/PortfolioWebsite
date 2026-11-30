@@ -13,7 +13,9 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-12">
       <h1 className="text-3xl font-semibold text-highlight">{site.name}</h1>
-      <p className="mt-2 text-foreground/85">{about.tagline}</p>
+      {about.tagline && (
+        <p className="mt-2 text-foreground/85">{about.tagline}</p>
+      )}
 
       <section className="mt-8 grid gap-6 md:grid-cols-[440px_1fr] md:gap-12">
         <div>

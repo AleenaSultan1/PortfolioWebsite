@@ -23,7 +23,7 @@ export const metadata = {
     default: site.name,
     template: `%s · ${site.name}`,
   },
-  description: about.tagline,
+  description: about.metaDescription,
 };
 
 // Runs before paint to apply the saved theme and avoid a flash of light mode.
