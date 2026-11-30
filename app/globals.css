@@ -7,16 +7,16 @@
    Design tokens: a quiet, editorial, neutral palette (light + dark).
    -------------------------------------------------------------------------- */
 :root {
-  --background: #f6efe3; /* beige */
+  --background: #fcf9f4; /* light beige */
   --foreground: #2b1d1a; /* warm near-black */
   --muted: #7a6455; /* warm taupe */
-  --border: #e0d1bb; /* sand hairline */
+  --border: #ece2d3; /* sand hairline */
   --accent: #2b1d1a;
-  --card: #fbf7f0;
+  --card: #fffdf9;
 
   /* --- ACCENT (maroon). Change these two lines to re-tint. --- */
   --highlight: #7b1e2b; /* maroon */
-  --highlight-soft: #eedcd3; /* faint rose-beige tint */
+  --highlight-soft: #f5e8e2; /* faint rose-beige tint */
 }
 
 .dark {
@@ -40,16 +40,16 @@
   --color-card: var(--card);
   --color-highlight: var(--highlight);
   --color-highlight-soft: var(--highlight-soft);
-  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+  --font-serif: Arial, Helvetica, sans-serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: Arial, Helvetica, sans-serif;
 }
 
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-serif);
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -74,7 +74,7 @@ body {
 
 /* Metadata: dates, years, venues, status labels, nav. */
 .meta {
-  font-family: var(--font-mono);
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.8rem;
   letter-spacing: 0;
   color: var(--muted);

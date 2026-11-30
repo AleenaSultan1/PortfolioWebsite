@@ -18,8 +18,6 @@ export default function HomePage() {
         <p className="mt-2 text-foreground/85">{about.tagline}</p>
       )}
 
-      <HighlightsMarquee items={highlights} />
-
       <section className="mt-8 grid gap-6 md:grid-cols-[440px_1fr] md:gap-12">
         <div>
           {site.portrait ? (
@@ -72,6 +70,8 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+
+      <HighlightsMarquee items={highlights} />
 
       {news?.length > 0 && (
         <section className="mt-12">
