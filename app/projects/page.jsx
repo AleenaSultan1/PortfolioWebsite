@@ -10,20 +10,20 @@ export const metadata = { title: "Projects", description: intro };
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12">
+    <div className="mx-auto max-w-[1800px] px-4 py-5 sm:px-6">
       <PageHeader title="Projects" intro={intro} />
 
-      <ol className="space-y-10">
+      <ol className="space-y-6">
         {projects.map((p, i) => (
           <li
             key={i}
             id={slugify(p.title)}
-            className="scroll-mt-24 grid gap-x-5 gap-y-1 sm:grid-cols-[7.5rem_1fr]"
+            className="scroll-mt-24 grid gap-x-5 gap-y-1 sm:grid-cols-[6.5rem_1fr]"
           >
             <span className="meta pt-[0.35em]">{p.year}</span>
 
             <div>
-              <h2 className="flex items-center gap-3 text-lg font-semibold">
+              <h2 className="flex items-center gap-3 text-xl font-semibold">
                 {p.logo && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -31,7 +31,7 @@ export default function ProjectsPage() {
                     alt=""
                     width={40}
                     height={40}
-                    className="h-10 w-10 flex-none"
+                    className="h-14 w-14 flex-none"
                   />
                 )}
                 {p.title}
@@ -40,7 +40,7 @@ export default function ProjectsPage() {
               <LinkRow links={p.links} className="mt-1 block" />
 
               {p.image && (
-                <figure className="mt-3 max-w-md">
+                <figure className="mt-3 max-w-2xl">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={p.image}

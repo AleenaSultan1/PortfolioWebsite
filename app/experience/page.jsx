@@ -9,15 +9,15 @@ export const metadata = { title: "Experience", description: intro };
 
 export default function ExperiencePage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12">
+    <div className="mx-auto max-w-[1800px] px-4 py-5 sm:px-6">
       <PageHeader title="Professional Experience" intro={intro} />
 
-      <ol className="space-y-10">
+      <ol className="space-y-6">
         {experience.map((e, i) => (
           <li
             key={i}
             id={slugify(e.title)}
-            className="scroll-mt-24 grid gap-x-5 gap-y-1 sm:grid-cols-[7.5rem_1fr]"
+            className="scroll-mt-24 grid gap-x-5 gap-y-1 sm:grid-cols-[6.5rem_1fr]"
           >
             <span className="meta pt-[0.35em]">{e.period}</span>
 
@@ -30,11 +30,11 @@ export default function ExperiencePage() {
                     alt={`${e.org} logo`}
                     width={48}
                     height={48}
-                    className="h-12 w-12 flex-none object-contain"
+                    className="h-16 w-16 flex-none object-contain"
                   />
                 )}
                 <div>
-                  <h2 className="text-lg font-semibold leading-snug">
+                  <h2 className="text-xl font-semibold leading-snug">
                     {e.title}
                   </h2>
                   {e.org && <p className="text-foreground/80">{e.org}</p>}
@@ -47,7 +47,7 @@ export default function ExperiencePage() {
               <LinkRow links={e.links} className="mt-1 block" />
 
               {e.image && (
-                <figure className="mt-3 max-w-md">
+                <figure className="mt-3 max-w-2xl">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={e.image}

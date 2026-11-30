@@ -19,11 +19,11 @@ export default function ContactPage() {
   const hasSocials = Object.values(site.socials).some(Boolean);
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12">
+    <div className="mx-auto max-w-[1800px] px-4 py-5 sm:px-6">
       <PageHeader title="Contact" intro={contact.intro} />
 
       {site.email && (
-        <p className="text-xl sm:text-2xl">
+        <p className="text-2xl sm:text-3xl">
           <a href={`mailto:${site.email}`} className="link-underline">
             {site.email}
           </a>{" "}
@@ -31,7 +31,7 @@ export default function ContactPage() {
         </p>
       )}
 
-      <dl className="mt-8 border-b border-border">
+      <dl className="mt-4 border-b border-border">
         {contact.details?.map((d) => (
           <Row key={d.label} label={d.label}>
             {d.text}

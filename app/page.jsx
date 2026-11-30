@@ -12,13 +12,13 @@ function formatNewsDate(d) {
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12">
-      <h1 className="text-3xl font-semibold text-highlight">{site.name}</h1>
+    <div className="mx-auto max-w-[1800px] px-4 py-5 sm:px-6">
+      <h1 className="text-4xl font-semibold text-highlight">{site.name}</h1>
       {about.tagline && (
         <p className="mt-2 text-foreground/85">{about.tagline}</p>
       )}
 
-      <section className="mt-8 grid gap-6 md:grid-cols-[440px_1fr] md:gap-12">
+      <section className="mt-4 grid gap-6 md:grid-cols-[520px_1fr] md:gap-8">
         <div>
           {site.portrait ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -27,12 +27,12 @@ export default function HomePage() {
               alt={site.name}
               width={750}
               height={1000}
-              className="w-full max-w-[440px] border border-border object-cover"
+              className="w-full max-w-[520px] border border-border object-cover"
               style={{ aspectRatio: "3 / 4" }}
             />
           ) : (
             <div
-              className="meta flex w-full max-w-[440px] items-center justify-center border border-dashed border-border p-2 text-center"
+              className="meta flex w-full max-w-[520px] items-center justify-center border border-dashed border-border p-2 text-center"
               style={{ aspectRatio: "3 / 4" }}
             >
               TODO: public/portrait.jpg
@@ -74,8 +74,8 @@ export default function HomePage() {
       <HighlightsMarquee items={highlights} />
 
       {news?.length > 0 && (
-        <section className="mt-12">
-          <h2 className="text-lg font-semibold text-highlight">News</h2>
+        <section className="mt-6">
+          <h2 className="text-xl font-semibold text-highlight">News</h2>
           <ul className="mt-3 space-y-1.5">
             {news.map((n, i) => (
               <li key={i} className="grid grid-cols-[6.5rem_1fr] gap-3">

@@ -40,13 +40,13 @@ function Citation({ o }) {
 
 export default function ResearchPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12">
+    <div className="mx-auto max-w-[1800px] px-4 py-5 sm:px-6">
       <PageHeader title="Research" intro={researchIntro} />
 
-      <div className="space-y-12">
+      <div className="space-y-6">
         {research.map((r, i) => (
           <article key={i} id={slugify(r.title)} className="scroll-mt-24">
-            <h2 className="text-xl font-semibold leading-snug">{r.title}</h2>
+            <h2 className="text-2xl font-semibold leading-snug">{r.title}</h2>
             <p className="meta mt-1">
               {[r.status, r.period, r.context].filter(Boolean).join(" · ")}
             </p>

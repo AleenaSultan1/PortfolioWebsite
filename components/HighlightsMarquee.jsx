@@ -30,7 +30,7 @@ export default function HighlightsMarquee({ items = [] }) {
   return (
     <nav
       aria-label="Highlights"
-      className="marquee mt-10 border-y border-border bg-highlight-soft/60 py-2.5"
+      className="marquee mt-5 border-y border-border bg-highlight-soft/60 py-2.5"
     >
       <div className="marquee-track">
         {row(0)}
