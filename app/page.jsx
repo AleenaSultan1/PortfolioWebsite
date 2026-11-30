@@ -15,7 +15,7 @@ export default function HomePage() {
       <h1 className="text-3xl font-semibold text-highlight">{site.name}</h1>
       <p className="mt-2 text-foreground/85">{about.tagline}</p>
 
-      <section className="mt-8 grid gap-6 md:grid-cols-[380px_1fr] md:gap-12">
+      <section className="mt-8 grid gap-6 md:grid-cols-[440px_1fr] md:gap-12">
         <div>
           {site.portrait ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -24,12 +24,12 @@ export default function HomePage() {
               alt={site.name}
               width={750}
               height={1000}
-              className="w-full max-w-[380px] border border-border object-cover"
+              className="w-full max-w-[440px] border border-border object-cover"
               style={{ aspectRatio: "3 / 4" }}
             />
           ) : (
             <div
-              className="meta flex w-full max-w-[380px] items-center justify-center border border-dashed border-border p-2 text-center"
+              className="meta flex w-full max-w-[440px] items-center justify-center border border-dashed border-border p-2 text-center"
               style={{ aspectRatio: "3 / 4" }}
             >
               TODO: public/portrait.jpg
