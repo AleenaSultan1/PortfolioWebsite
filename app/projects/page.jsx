@@ -21,7 +21,19 @@ export default function ProjectsPage() {
             <span className="meta pt-[0.35em]">{p.year}</span>
 
             <div>
-              <h2 className="text-lg font-semibold">{p.title}</h2>
+              <h2 className="flex items-center gap-3 text-lg font-semibold">
+                {p.logo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={p.logo}
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 flex-none"
+                  />
+                )}
+                {p.title}
+              </h2>
               {p.summary && <p className="text-foreground/85">{p.summary}</p>}
               <LinkRow links={p.links} className="mt-1 block" />
 
