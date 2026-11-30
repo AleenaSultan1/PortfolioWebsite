@@ -11,24 +11,26 @@ function formatNewsDate(d) {
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-12">
-      <h1 className="text-3xl font-semibold">{site.name}</h1>
+    <div className="mx-auto max-w-5xl px-6 py-12">
+      <h1 className="text-3xl font-semibold text-highlight">{site.name}</h1>
       <p className="mt-2 text-foreground/85">{about.tagline}</p>
 
-      <section className="mt-8 grid gap-6 sm:grid-cols-[180px_1fr] sm:gap-8">
+      <section className="mt-8 grid gap-6 sm:grid-cols-[240px_1fr] sm:gap-10">
         <div>
           {site.portrait ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={site.portrait}
               alt={site.name}
-              className="w-full max-w-[180px] object-cover"
-              style={{ aspectRatio: "4 / 5" }}
+              width={750}
+              height={1000}
+              className="w-full max-w-[240px] border border-border object-cover"
+              style={{ aspectRatio: "3 / 4" }}
             />
           ) : (
             <div
-              className="meta flex w-full max-w-[180px] items-center justify-center border border-dashed border-border p-2 text-center"
-              style={{ aspectRatio: "4 / 5" }}
+              className="meta flex w-full max-w-[240px] items-center justify-center border border-dashed border-border p-2 text-center"
+              style={{ aspectRatio: "3 / 4" }}
             >
               TODO: public/portrait.jpg
             </div>
@@ -38,14 +40,25 @@ export default function HomePage() {
         <div>
           <div className="space-y-4">
             {about.bio.map((p, i) => (
-              <p key={i}>{p}</p>
+              <p key={i}>
+                {i === 0 && about.greetingEmoji && (
+                  <span aria-hidden>{about.greetingEmoji} </span>
+                )}
+                {p}
+              </p>
             ))}
           </div>
 
           {about.focus?.length > 0 && (
             <p className="mt-4">
               <span className="font-semibold">Focus:</span>{" "}
-              {about.focus.join(", ")}
+              {about.focus.map((f, i) => (
+                <span key={f.label}>
+                  {i > 0 && ", "}
+                  {f.emoji && <span aria-hidden>{f.emoji} </span>}
+                  {f.label}
+                </span>
+              ))}
             </p>
           )}
 
@@ -57,7 +70,7 @@ export default function HomePage() {
 
       {news?.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-lg font-semibold">News</h2>
+          <h2 className="text-lg font-semibold text-highlight">News</h2>
           <ul className="mt-3 space-y-1.5">
             {news.map((n, i) => (
               <li key={i} className="grid grid-cols-[6.5rem_1fr] gap-3">

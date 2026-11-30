@@ -34,7 +34,7 @@ function Citation({ o }) {
 
 export default function ResearchPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-12">
+    <div className="mx-auto max-w-5xl px-6 py-12">
       <PageHeader title="Research" intro={researchIntro} />
 
       <div className="space-y-12">

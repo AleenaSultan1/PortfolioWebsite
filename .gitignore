@@ -31,3 +31,7 @@ yarn-error.log*
 # python starter (unused)
 main.py
 __pycache__/
+
+# original photos (web copy is public/portrait.jpg)
+*.HEIC
+*.heic

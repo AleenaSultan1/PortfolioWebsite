@@ -9,7 +9,6 @@ const links = [
   { href: "/", label: "about" },
   { href: "/research", label: "research" },
   { href: "/projects", label: "projects" },
-  { href: "/writing", label: "writing" },
   { href: "/contact", label: "contact" },
 ];
 
@@ -20,8 +19,8 @@ export default function Nav() {
 
   return (
     <header className="border-b border-border">
-      <div className="mx-auto flex max-w-3xl flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-5 py-4">
-        <Link href="/" className="font-semibold">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-6 py-4">
+        <Link href="/" className="font-semibold text-highlight">
           {site.name}
         </Link>
         <nav className="meta flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -32,7 +31,7 @@ export default function Nav() {
               aria-current={isActive(l.href) ? "page" : undefined}
               className={
                 isActive(l.href)
-                  ? "text-foreground underline decoration-highlight underline-offset-4"
+                  ? "text-highlight underline decoration-highlight underline-offset-4"
                   : "hover:text-foreground"
               }
             >

@@ -7,28 +7,28 @@
    Design tokens: a quiet, editorial, neutral palette (light + dark).
    -------------------------------------------------------------------------- */
 :root {
-  --background: #fafaf9; /* warm off-white */
-  --foreground: #1c1917; /* near-black */
-  --muted: #78716c; /* stone-500 */
-  --border: #dcd9d6; /* warm hairline */
-  --accent: #1c1917;
-  --card: #ffffff;
+  --background: #f6efe3; /* beige */
+  --foreground: #2b1d1a; /* warm near-black */
+  --muted: #7a6455; /* warm taupe */
+  --border: #e0d1bb; /* sand hairline */
+  --accent: #2b1d1a;
+  --card: #fbf7f0;
 
-  /* --- ACCENT (beige / warm sand). Change these two lines to re-tint. --- */
-  --highlight: #9c7548; /* beige accent */
-  --highlight-soft: #f1e9df; /* faint sand tint */
+  /* --- ACCENT (maroon). Change these two lines to re-tint. --- */
+  --highlight: #7b1e2b; /* maroon */
+  --highlight-soft: #eedcd3; /* faint rose-beige tint */
 }
 
 .dark {
-  --background: #0c0a09; /* near-black */
-  --foreground: #f5f5f4; /* off-white */
-  --muted: #a8a29e; /* stone-400 */
-  --border: #33302c; /* warm hairline (dark) */
-  --accent: #f5f5f4;
-  --card: #131110;
+  --background: #1a1113; /* maroon-black */
+  --foreground: #f2e8d9; /* beige */
+  --muted: #b39f8b;
+  --border: #3b2a2a;
+  --accent: #f2e8d9;
+  --card: #22161a;
 
-  --highlight: #cbab82; /* lighter beige for dark bg */
-  --highlight-soft: #26201a;
+  --highlight: #e0a1a8; /* light maroon, readable on dark */
+  --highlight-soft: #3a1d23;
 }
 
 @theme inline {
@@ -58,11 +58,15 @@ body {
 
 /* Clickable text is always underlined, never a boxed button. */
 .link-underline {
+  color: var(--highlight);
   text-decoration: underline;
   text-decoration-color: var(--highlight);
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
   transition: text-decoration-thickness 0.15s ease;
+}
+::selection {
+  background: var(--highlight-soft);
 }
 .link-underline:hover {
   text-decoration-thickness: 2px;
