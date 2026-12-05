@@ -2,7 +2,14 @@
 
 import { useEffect, useState } from "react";
 
-export default function ThemeToggle() {
+const DEFAULT_LABELS = {
+  dark: "dark",
+  light: "light",
+  toDark: "Switch to dark mode",
+  toLight: "Switch to light mode",
+};
+
+export default function ThemeToggle({ labels = DEFAULT_LABELS }) {
   const [dark, setDark] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -28,10 +35,10 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={dark ? labels.toLight : labels.toDark}
       className="cursor-pointer text-muted hover:text-foreground"
     >
-      {dark ? "light" : "dark"}
+      {dark ? labels.light : labels.dark}
     </button>
   );
 }

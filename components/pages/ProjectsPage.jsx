@@ -1,23 +1,20 @@
 import PageHeader from "@/components/PageHeader";
 import LinkRow from "@/components/LinkRow";
-import { projects } from "@/lib/content";
-import { slugify } from "@/lib/slug";
+import { getContent, t } from "@/lib/i18n";
 
-const intro =
-  "Selected things I've designed and built: tools, experiments, and applications.";
-
-export const metadata = { title: "Projects", description: intro };
-
-export default function ProjectsPage() {
+export default function ProjectsPage({ lang = "en" }) {
+  const { projects } = getContent(lang);
+  const s = t(lang);
+  const intro = s.intros.projects;
   return (
     <div className="mx-auto max-w-[1320px] px-6 py-8 sm:px-10">
-      <PageHeader title="Projects" intro={intro} />
+      <PageHeader title={s.titles.projects} intro={intro} />
 
       <ol className="space-y-6">
         {projects.filter((p) => !p.draft).map((p, i) => (
           <li
             key={i}
-            id={slugify(p.title)}
+            id={p.slug}
             className="scroll-mt-24 grid gap-x-5 gap-y-1 sm:grid-cols-[6.5rem_1fr]"
           >
             <span className="meta pt-[0.35em]">{p.year}</span>
@@ -37,7 +34,7 @@ export default function ProjectsPage() {
                 {p.title}
               </h2>
               {p.summary && <p className="text-foreground/85">{p.summary}</p>}
-              <LinkRow links={p.links} className="mt-1 block" />
+              <LinkRow links={p.links} className="mt-1 block" lang={lang} />
 
               {p.image && (
                 <figure className="mt-3 max-w-2xl">

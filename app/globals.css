@@ -106,3 +106,36 @@ body {
   .banner-track { animation: none; padding-left: 2px; }
   .banner-track > li[aria-hidden] { display: none; }
 }
+/* Right-to-left pages scroll the other way. */
+[dir="rtl"] .banner-track { animation-name: banner-scroll-rtl; }
+@keyframes banner-scroll-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+
+/* --------------------------------------------------------------------------
+   Urdu pages (/ur). Nastaliq needs more room between lines than Latin text:
+   its letters rise and fall much further, and dots collide at normal spacing.
+   Latin words inside Urdu text (names, paper titles) fall back to Arial.
+   -------------------------------------------------------------------------- */
+html[lang="ur"] body {
+  font-family: var(--font-urdu), Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  line-height: 2.2;
+}
+html[lang="ur"] .meta {
+  font-family: var(--font-urdu), Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+}
+html[lang="ur"] :is(h1, h2, h3) {
+  line-height: 2;
+}
+html[lang="ur"] .link-underline,
+html[lang="ur"] .underline {
+  text-underline-offset: 0.5em;
+}
+/* English stretches (paper titles) inside Urdu pages keep the Latin font. */
+html[lang="ur"] [lang="en"] {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}

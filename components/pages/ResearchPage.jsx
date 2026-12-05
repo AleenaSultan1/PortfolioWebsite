@@ -1,13 +1,9 @@
 import PageHeader from "@/components/PageHeader";
 import LinkRow from "@/components/LinkRow";
-import { slugify } from "@/lib/slug";
-import { research, researchIntro, site } from "@/lib/content";
-
-export const metadata = { title: "Research", description: researchIntro };
+import { getContent, label, t } from "@/lib/i18n";
 
 // Bold the site owner's name wherever it appears in an author list.
-function Authors({ authors }) {
-  const me = site.citationName;
+function Authors({ authors, me }) {
   if (!me || !authors.includes(me)) return authors;
   const [before, ...rest] = authors.split(me);
   return (
@@ -19,12 +15,12 @@ function Authors({ authors }) {
   );
 }
 
-function Citation({ o }) {
+function Citation({ o, me, lang }) {
   return (
     <li>
-      <Authors authors={o.authors} />{" "}
-      {o.type && <span className="meta">{o.type}. </span>}
-      {o.title && <>“{o.title}.” </>}
+      <Authors authors={o.authors} me={me} />{" "}
+      {o.type && <span className="meta">{label(lang, o.type)}. </span>}
+      {o.title && <span lang="en">“{o.title}.” </span>}
       {[o.venue, o.year].filter(Boolean).map((v, n) => (
         <span key={n}>
           {n > 0 && ", "}
@@ -32,23 +28,25 @@ function Citation({ o }) {
         </span>
       ))}
       {(o.venue || o.year) && ". "}
-      {o.status && <span className="meta">[{o.status}]</span>}{" "}
-      <LinkRow links={o.links} />
+      {o.status && <span className="meta">[{label(lang, o.status)}]</span>}{" "}
+      <LinkRow links={o.links} lang={lang} />
     </li>
   );
 }
 
-export default function ResearchPage() {
+export default function ResearchPage({ lang = "en" }) {
+  const { research, researchIntro, site } = getContent(lang);
+  const s = t(lang);
   return (
     <div className="mx-auto max-w-[1320px] px-6 py-8 sm:px-10">
-      <PageHeader title="Research" intro={researchIntro} />
+      <PageHeader title={s.titles.research} intro={researchIntro} />
 
       <div className="space-y-6">
         {research.map((r, i) => (
-          <article key={i} id={slugify(r.title)} className="scroll-mt-24">
+          <article key={i} id={r.slug} className="scroll-mt-24">
             <h2 className="text-2xl font-semibold leading-snug">{r.title}</h2>
             <p className="meta mt-1">
-              {[r.status, r.period, r.context].filter(Boolean).join(" · ")}
+              {[label(lang, r.status), r.period, r.context].filter(Boolean).join(" · ")}
             </p>
 
             <div className="mt-3 space-y-4">
@@ -58,9 +56,9 @@ export default function ResearchPage() {
             </div>
 
             {r.outputs?.length > 0 && (
-              <ul className="mt-4 space-y-3 border-l border-border pl-4 text-[0.95em]">
+              <ul className="mt-4 space-y-3 border-s border-border ps-4 text-[0.95em]">
                 {r.outputs.map((o, k) => (
-                  <Citation key={k} o={o} />
+                  <Citation key={k} o={o} me={site.citationName} lang={lang} />
                 ))}
               </ul>
             )}

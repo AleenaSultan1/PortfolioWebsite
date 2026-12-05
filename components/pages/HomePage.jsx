@@ -1,6 +1,7 @@
-import { about, bannerCards, demoVideo, news, site } from "@/lib/content";
+import { getContent, localizeHref, t } from "@/lib/i18n";
 import SocialLinks from "@/components/SocialLinks";
 import BannerCards from "@/components/BannerCards";
+import VideoEmbed from "@/components/VideoEmbed";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -10,7 +11,10 @@ function formatNewsDate(d) {
   return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : d;
 }
 
-export default function HomePage() {
+export default function HomePage({ lang = "en" }) {
+  const { about, bannerRows, demoVideo, news, site } = getContent(lang);
+  const s = t(lang);
+
   return (
     <div className="mx-auto max-w-[1320px] px-6 py-8 sm:px-10">
       <h1 className="text-4xl font-semibold text-highlight">{site.name}</h1>
@@ -54,10 +58,10 @@ export default function HomePage() {
 
           {about.focus?.length > 0 && (
             <p className="mt-4">
-              <span className="font-semibold">Focus:</span>{" "}
+              <span className="font-semibold">{s.focus}</span>{" "}
               {about.focus.map((f, i) => (
-                <span key={f.label}>
-                  {i > 0 && ", "}
+                <span key={i}>
+                  {i > 0 && (lang === "ur" ? "، " : ", ")}
                   {f.emoji && <span aria-hidden>{f.emoji} </span>}
                   {f.label}
                 </span>
@@ -66,27 +70,25 @@ export default function HomePage() {
           )}
 
           <p className="mt-4">
-            <SocialLinks />
+            <SocialLinks lang={lang} />
           </p>
         </div>
       </section>
 
-      <BannerCards items={bannerCards} />
+      <BannerCards rows={bannerRows} lang={lang} />
 
       {demoVideo?.embedUrl && (
         <section className="mt-6 max-w-3xl">
           <h2 className="text-xl font-semibold text-highlight">
             {demoVideo.title}
           </h2>
-          <div className="relative mt-3 aspect-[4/3] w-full border border-border">
-            <iframe
-              src={demoVideo.embedUrl}
-              title={`${demoVideo.title} demo video`}
-              loading="lazy"
-              allowFullScreen
-              className="absolute inset-0 h-full w-full"
-            />
-          </div>
+          <VideoEmbed
+            src={demoVideo.embedUrl}
+            poster={demoVideo.poster}
+            title={demoVideo.title}
+            playLabel={s.playVideo}
+            note={s.videoNote}
+          />
           {demoVideo.linkHref && (
             <p className="mt-2">
               <a
@@ -104,14 +106,14 @@ export default function HomePage() {
 
       {news?.length > 0 && (
         <section className="mt-6">
-          <h2 className="text-xl font-semibold text-highlight">News</h2>
+          <h2 className="text-xl font-semibold text-highlight">{s.news}</h2>
           <ul className="mt-3 space-y-1.5">
             {news.map((n, i) => (
               <li key={i} className="grid grid-cols-[6.5rem_1fr] gap-3">
                 <span className="meta pt-[0.2em]">{formatNewsDate(n.date)}</span>
                 <span>
                   {n.href ? (
-                    <a href={n.href} className="link-underline">
+                    <a href={localizeHref(lang, n.href)} className="link-underline">
                       {n.text}
                     </a>
                   ) : (

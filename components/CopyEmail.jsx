@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function CopyEmail({ email }) {
+export default function CopyEmail({ email, labels = { copy: "copy", copied: "copied" } }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -19,7 +19,7 @@ export default function CopyEmail({ email }) {
       className="meta cursor-pointer hover:text-foreground"
       aria-live="polite"
     >
-      [{copied ? "copied" : "copy"}]
+      [{copied ? labels.copied : labels.copy}]
     </button>
   );
 }

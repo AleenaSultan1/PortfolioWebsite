@@ -2,46 +2,61 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { counterpartPath, localizeHref, t } from "@/lib/i18n";
 import ThemeToggle from "./ThemeToggle";
 
-const links = [
-  { href: "/", label: "about" },
-  { href: "/research", label: "research" },
-  { href: "/projects", label: "projects" },
-  { href: "/experience", label: "experience" },
-  { href: "/contact", label: "contact" },
-];
+const pages = ["/", "/research", "/projects", "/experience", "/contact"];
+const keys = ["about", "research", "projects", "experience", "contact"];
 
-export default function Nav() {
-  const pathname = usePathname();
-  const isActive = (href) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+export default function Nav({ lang = "en" }) {
+  const pathname = usePathname() || "/";
+  const s = t(lang);
+  const isActive = (href) => {
+    const local = localizeHref(lang, href);
+    return href === "/" ? pathname === local : pathname.startsWith(local);
+  };
 
   return (
     <header className="border-b border-border">
       <div className="mx-auto flex max-w-[1320px] items-baseline px-6 py-3 sm:justify-end sm:px-10">
         <nav
-          aria-label="Main"
+          aria-label={lang === "ur" ? "مرکزی" : "Main"}
           className="meta flex flex-wrap items-baseline gap-x-4 gap-y-1"
         >
-          {links.map((l) => (
+          {pages.map((href, i) => (
             <Link
-              key={l.href}
-              href={l.href}
-              aria-current={isActive(l.href) ? "page" : undefined}
+              key={href}
+              href={localizeHref(lang, href)}
+              aria-current={isActive(href) ? "page" : undefined}
               className={
-                isActive(l.href)
+                isActive(href)
                   ? "text-highlight underline decoration-highlight underline-offset-4"
                   : "hover:text-foreground"
               }
             >
-              {l.label}
+              {s.nav[keys[i]]}
             </Link>
           ))}
           <span className="text-border" aria-hidden>
             |
           </span>
-          <ThemeToggle />
+          {/* Plain <a>: the two languages use separate root layouts. */}
+          <a
+            href={counterpartPath(lang, pathname)}
+            lang={s.switchToLang}
+            hrefLang={s.switchToLang}
+            className="text-highlight hover:underline"
+          >
+            {s.switchTo}
+          </a>
+          <ThemeToggle
+            labels={{
+              dark: s.themeDark,
+              light: s.themeLight,
+              toDark: s.themeToDark,
+              toLight: s.themeToLight,
+            }}
+          />
         </nav>
       </div>
     </header>

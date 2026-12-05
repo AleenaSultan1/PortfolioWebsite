@@ -1,22 +1,20 @@
 import PageHeader from "@/components/PageHeader";
 import LinkRow from "@/components/LinkRow";
-import { experience } from "@/lib/content";
-import { slugify } from "@/lib/slug";
+import { getContent, t } from "@/lib/i18n";
 
-const intro = "Roles and professional work I've done outside the classroom.";
-
-export const metadata = { title: "Experience", description: intro };
-
-export default function ExperiencePage() {
+export default function ExperiencePage({ lang = "en" }) {
+  const { experience } = getContent(lang);
+  const s = t(lang);
+  const intro = s.intros.experience;
   return (
     <div className="mx-auto max-w-[1320px] px-6 py-8 sm:px-10">
-      <PageHeader title="Professional Experience" intro={intro} />
+      <PageHeader title={s.titles.experience} intro={intro} />
 
       <ol className="space-y-6">
         {experience.map((e, i) => (
           <li
             key={i}
-            id={slugify(e.title)}
+            id={e.slug}
             className="scroll-mt-24 grid gap-x-5 gap-y-1 sm:grid-cols-[6.5rem_1fr]"
           >
             <span className="meta pt-[0.35em]">{e.period}</span>
@@ -44,7 +42,7 @@ export default function ExperiencePage() {
               {e.summary && (
                 <p className="mt-2 text-foreground/85">{e.summary}</p>
               )}
-              <LinkRow links={e.links} className="mt-1 block" />
+              <LinkRow links={e.links} className="mt-1 block" lang={lang} />
 
               {e.image && (
                 <figure className="mt-3 max-w-2xl">

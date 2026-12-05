@@ -2,9 +2,7 @@ import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import SocialLinks from "@/components/SocialLinks";
 import CopyEmail from "@/components/CopyEmail";
-import { about, contact, research, site } from "@/lib/content";
-
-export const metadata = { title: "Contact", description: contact.intro };
+import { getContent, localizeHref, t } from "@/lib/i18n";
 
 function Row({ label, children }) {
   return (
@@ -15,19 +13,21 @@ function Row({ label, children }) {
   );
 }
 
-export default function ContactPage() {
+export default function ContactPage({ lang = "en" }) {
+  const { about, contact, research, site } = getContent(lang);
+  const s = t(lang);
   const hasSocials = Object.values(site.socials).some(Boolean);
 
   return (
     <div className="mx-auto max-w-[1320px] px-6 py-8 sm:px-10">
-      <PageHeader title="Contact" intro={contact.intro} />
+      <PageHeader title={s.titles.contact} intro={contact.intro} />
 
       {site.email && (
         <p className="text-2xl sm:text-3xl">
-          <a href={`mailto:${site.email}`} className="link-underline">
+          <a href={`mailto:${site.email}`} className="link-underline" dir="ltr">
             {site.email}
           </a>{" "}
-          <CopyEmail email={site.email} />
+          <CopyEmail email={site.email} labels={{ copy: s.copy, copied: s.copied }} />
         </p>
       )}
 
@@ -39,10 +39,10 @@ export default function ContactPage() {
         ))}
 
         {about.focus?.length > 0 && (
-          <Row label="ask me about">
+          <Row label={s.contactRows.askMe}>
             {about.focus.map((f, i) => (
-              <span key={f.label}>
-                {i > 0 && ", "}
+              <span key={i}>
+                {i > 0 && (lang === "ur" ? "، " : ", ")}
                 {f.emoji && <span aria-hidden>{f.emoji} </span>}
                 {f.label}
               </span>
@@ -51,11 +51,11 @@ export default function ContactPage() {
         )}
 
         {research.length > 0 && (
-          <Row label="working on">
+          <Row label={s.contactRows.workingOn}>
             <ul className="space-y-1">
               {research.map((r) => (
                 <li key={r.title}>
-                  <Link href="/research" className="link-underline">
+                  <Link href={localizeHref(lang, `/research#${r.slug}`)} className="link-underline">
                     {r.title}
                   </Link>
                 </li>
@@ -65,8 +65,8 @@ export default function ContactPage() {
         )}
 
         {hasSocials && (
-          <Row label="elsewhere">
-            <SocialLinks />
+          <Row label={s.contactRows.elsewhere}>
+            <SocialLinks lang={lang} />
           </Row>
         )}
       </dl>
