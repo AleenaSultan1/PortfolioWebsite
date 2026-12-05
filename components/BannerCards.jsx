@@ -18,7 +18,7 @@ function imageExists(src) {
 
 function Card({ card, hidden, lang }) {
   const s = t(lang);
-  const external = /^https?:/.test(card.href);
+  const external = /^https?:/.test(card.href) || card.href.endsWith(".pdf");
   const hasImage = imageExists(card.image);
   return (
     <a
