@@ -1,6 +1,6 @@
-import { about, highlights, news, site } from "@/lib/content";
+import { about, bannerCards, demoVideo, news, site } from "@/lib/content";
 import SocialLinks from "@/components/SocialLinks";
-import HighlightsMarquee from "@/components/HighlightsMarquee";
+import BannerCards from "@/components/BannerCards";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -71,7 +71,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      <HighlightsMarquee items={highlights} />
+      <BannerCards items={bannerCards} />
+
+      {demoVideo?.embedUrl && (
+        <section className="mt-6 max-w-3xl">
+          <h2 className="text-xl font-semibold text-highlight">
+            {demoVideo.title}
+          </h2>
+          <div className="relative mt-3 aspect-[4/3] w-full border border-border">
+            <iframe
+              src={demoVideo.embedUrl}
+              title={`${demoVideo.title} demo video`}
+              loading="lazy"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full"
+            />
+          </div>
+          {demoVideo.linkHref && (
+            <p className="mt-2">
+              <a
+                href={demoVideo.linkHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline"
+              >
+                {demoVideo.linkLabel}
+              </a>
+            </p>
+          )}
+        </section>
+      )}
 
       {news?.length > 0 && (
         <section className="mt-6">

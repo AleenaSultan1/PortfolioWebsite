@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site } from "@/lib/content";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -20,11 +19,11 @@ export default function Nav() {
 
   return (
     <header className="border-b border-border">
-      <div className="mx-auto flex max-w-[1320px] flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-6 py-3 sm:px-10">
-        <Link href="/" className="font-semibold text-highlight">
-          {site.name}
-        </Link>
-        <nav className="meta flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <div className="mx-auto flex max-w-[1320px] items-baseline px-6 py-3 sm:justify-end sm:px-10">
+        <nav
+          aria-label="Main"
+          className="meta flex flex-wrap items-baseline gap-x-4 gap-y-1"
+        >
           {links.map((l) => (
             <Link
               key={l.href}

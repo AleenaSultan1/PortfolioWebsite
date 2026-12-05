@@ -14,7 +14,7 @@ export default function ProjectsPage() {
       <PageHeader title="Projects" intro={intro} />
 
       <ol className="space-y-6">
-        {projects.map((p, i) => (
+        {projects.filter((p) => !p.draft).map((p, i) => (
           <li
             key={i}
             id={slugify(p.title)}
