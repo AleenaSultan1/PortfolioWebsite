@@ -154,3 +154,12 @@ html[lang="ur"] [lang="en"] {
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
 }
+
+/* Hairline site borders (nav, footer, dividers, image frames). Unlayered, so
+   it overrides Tailwind's 1px. The coloured About page card borders use
+   border-[1.5px] and are not affected. */
+.border { border-width: 0.5px; }
+.border-t { border-top-width: 0.5px; }
+.border-b { border-bottom-width: 0.5px; }
+.border-s { border-inline-start-width: 0.5px; }
+.border-y { border-block-width: 0.5px; }
