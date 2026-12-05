@@ -17,6 +17,14 @@
   /* --- ACCENT (maroon). Change these two lines to re-tint. --- */
   --highlight: #7b1e2b; /* maroon */
   --highlight-soft: #f5e8e2; /* faint rose-beige tint */
+
+  /* Border colours for the About page cards, used in turn. */
+  --card-accent-1: #7b1e2b; /* maroon */
+  --card-accent-2: #2f6f6a; /* teal */
+  --card-accent-3: #b07a1f; /* ochre */
+  --card-accent-4: #3d5a80; /* slate blue */
+  --card-accent-5: #5f7a3a; /* olive */
+  --card-accent-6: #6b3f6e; /* plum */
 }
 
 .dark {
@@ -29,6 +37,13 @@
 
   --highlight: #e0a1a8; /* light maroon, readable on dark */
   --highlight-soft: #3a1d23;
+
+  --card-accent-1: #e0a1a8;
+  --card-accent-2: #7cc0b8;
+  --card-accent-3: #e0b45a;
+  --card-accent-4: #9db4d6;
+  --card-accent-5: #a9c47f;
+  --card-accent-6: #c79ac9;
 }
 
 @theme inline {

@@ -74,7 +74,9 @@ export default function HomePage({ lang = "en" }) {
         </div>
       </section>
 
-      <BannerCards rows={bannerRows} lang={lang} />
+      <div className="mt-12 border-t border-border pt-4">
+        <BannerCards rows={bannerRows} lang={lang} />
+      </div>
 
       {news?.length > 0 && (
         <section className="mt-6">

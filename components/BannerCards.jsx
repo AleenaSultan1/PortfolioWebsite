@@ -18,15 +18,15 @@ function imageExists(src) {
 }
 
 const CARD_CLASS =
-  "group block h-full w-[285px] flex-none border border-border bg-card sm:w-[300px]";
+  "group block h-full w-[285px] flex-none border-2 bg-card sm:w-[300px]";
 const TITLE_CLASS =
   "font-semibold text-highlight underline decoration-transparent underline-offset-4 group-hover:decoration-highlight";
 
 // A card that plays its video in place; only the title is a link.
-function VideoCard({ card, hidden, lang }) {
+function VideoCard({ card, hidden, lang, accent }) {
   const s = t(lang);
   return (
-    <div className={CARD_CLASS}>
+    <div className={CARD_CLASS} style={accentStyle(accent)}>
       <VideoEmbed
         src={card.video}
         poster={card.image}
@@ -54,8 +54,16 @@ function VideoCard({ card, hidden, lang }) {
   );
 }
 
-function Card({ card, hidden, lang }) {
-  if (card.video) return <VideoCard card={card} hidden={hidden} lang={lang} />;
+// Each card gets its own border colour, cycling through --card-accent-1..6
+// (defined in globals.css for light and dark mode).
+const ACCENTS = 6;
+const accentStyle = (i = 0) => ({
+  borderColor: `var(--card-accent-${(i % ACCENTS) + 1})`,
+});
+
+function Card({ card, hidden, lang, accent }) {
+  if (card.video)
+    return <VideoCard card={card} hidden={hidden} lang={lang} accent={accent} />;
   const s = t(lang);
   const external = /^https?:/.test(card.href) || card.href.endsWith(".pdf");
   const hasImage = imageExists(card.image);
@@ -65,6 +73,7 @@ function Card({ card, hidden, lang }) {
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       tabIndex={hidden ? -1 : undefined}
       className={`${CARD_CLASS} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight`}
+      style={accentStyle(accent)}
     >
       <div className="aspect-[4/3] overflow-hidden border-b border-border bg-background">
         {hasImage ? (
@@ -97,7 +106,7 @@ function Card({ card, hidden, lang }) {
   );
 }
 
-function Row({ row, index, lang }) {
+function Row({ row, index, lang, firstAccent }) {
   const cards = (row.cards || []).filter((c) => c.href);
   if (cards.length === 0) return null;
   const headingId = `cards-row-${index}`;
@@ -111,7 +120,7 @@ function Row({ row, index, lang }) {
         <ul className="mt-3 flex flex-wrap justify-center gap-4">
           {cards.map((c, i) => (
             <li key={i}>
-              <Card card={c} lang={lang} />
+              <Card card={c} lang={lang} accent={firstAccent + i} />
             </li>
           ))}
         </ul>
@@ -123,7 +132,7 @@ function Row({ row, index, lang }) {
   // first pass is exposed to assistive tech and the keyboard.
   const repeats = Math.max(1, Math.ceil(8 / cards.length));
   const sequence = Array.from({ length: repeats * 2 }, (_, r) =>
-    cards.map((c, i) => ({ c, key: `${r}-${i}`, hidden: r > 0 }))
+    cards.map((c, i) => ({ c, i, key: `${r}-${i}`, hidden: r > 0 }))
   ).flat();
 
   return (
@@ -133,9 +142,9 @@ function Row({ row, index, lang }) {
       </h2>
       <div className="banner mt-3 py-1">
         <ul className="banner-track">
-          {sequence.map(({ c, key, hidden }) => (
+          {sequence.map(({ c, i, key, hidden }) => (
             <li key={key} aria-hidden={hidden || undefined}>
-              <Card card={c} hidden={hidden} lang={lang} />
+              <Card card={c} hidden={hidden} lang={lang} accent={firstAccent + i} />
             </li>
           ))}
         </ul>
@@ -145,5 +154,13 @@ function Row({ row, index, lang }) {
 }
 
 export default function BannerCards({ rows = [], lang = "en" }) {
-  return rows.map((row, i) => <Row key={i} index={i} row={row} lang={lang} />);
+  // Number cards across all rows so colours keep cycling from row to row.
+  let next = 0;
+  return rows.map((row, i) => {
+    const firstAccent = next;
+    next += (row.cards || []).filter((c) => c.href).length;
+    return (
+      <Row key={i} index={i} row={row} lang={lang} firstAccent={firstAccent} />
+    );
+  });
 }
