@@ -18,7 +18,7 @@ function imageExists(src) {
 }
 
 const CARD_CLASS =
-  "group block h-full w-[300px] flex-none border-[1.5px] bg-card sm:w-[320px]";
+  "group block h-full w-full border-[1.5px] bg-card";
 const TITLE_CLASS =
   "font-semibold text-highlight underline decoration-transparent underline-offset-4 group-hover:decoration-highlight";
 
@@ -119,7 +119,10 @@ function Row({ row, index, lang, firstAccent }) {
         </h2>
         <ul className="mt-3 flex flex-wrap justify-center gap-4">
           {cards.map((c, i) => (
-            <li key={i}>
+            <li
+              key={i}
+              className="w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
+            >
               <Card card={c} lang={lang} accent={firstAccent + i} />
             </li>
           ))}
@@ -143,7 +146,7 @@ function Row({ row, index, lang, firstAccent }) {
       <div className="banner mt-3 py-1">
         <ul className="banner-track">
           {sequence.map(({ c, i, key, hidden }) => (
-            <li key={key} aria-hidden={hidden || undefined}>
+            <li key={key} aria-hidden={hidden || undefined} className="w-[360px] flex-none">
               <Card card={c} hidden={hidden} lang={lang} accent={firstAccent + i} />
             </li>
           ))}
