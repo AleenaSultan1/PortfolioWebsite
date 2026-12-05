@@ -1,7 +1,6 @@
 import { getContent, localizeHref, t } from "@/lib/i18n";
 import SocialLinks from "@/components/SocialLinks";
 import BannerCards from "@/components/BannerCards";
-import VideoEmbed from "@/components/VideoEmbed";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -12,7 +11,7 @@ function formatNewsDate(d) {
 }
 
 export default function HomePage({ lang = "en" }) {
-  const { about, bannerRows, demoVideo, news, site } = getContent(lang);
+  const { about, bannerRows, news, site } = getContent(lang);
   const s = t(lang);
 
   return (
@@ -76,33 +75,6 @@ export default function HomePage({ lang = "en" }) {
       </section>
 
       <BannerCards rows={bannerRows} lang={lang} />
-
-      {demoVideo?.embedUrl && (
-        <section className="mt-6 max-w-3xl">
-          <h2 className="text-xl font-semibold text-highlight">
-            {demoVideo.title}
-          </h2>
-          <VideoEmbed
-            src={demoVideo.embedUrl}
-            poster={demoVideo.poster}
-            title={demoVideo.title}
-            playLabel={s.playVideo}
-            note={s.videoNote}
-          />
-          {demoVideo.linkHref && (
-            <p className="mt-2">
-              <a
-                href={demoVideo.linkHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-underline"
-              >
-                {demoVideo.linkLabel}
-              </a>
-            </p>
-          )}
-        </section>
-      )}
 
       {news?.length > 0 && (
         <section className="mt-6">

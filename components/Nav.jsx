@@ -21,7 +21,7 @@ export default function Nav({ lang = "en" }) {
       <div className="mx-auto flex max-w-[1320px] items-baseline px-6 py-3 sm:justify-end sm:px-10">
         <nav
           aria-label={lang === "ur" ? "مرکزی" : "Main"}
-          className="meta flex flex-wrap items-baseline gap-x-4 gap-y-1"
+          className="flex flex-wrap items-baseline gap-x-6 gap-y-1 text-[1.575rem] font-bold text-muted"
         >
           {pages.map((href, i) => (
             <Link

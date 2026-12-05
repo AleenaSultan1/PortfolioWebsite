@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { localizeHref, t } from "@/lib/i18n";
+import VideoEmbed from "./VideoEmbed";
 
 // Rows of clickable cards on the About page, one row per category.
 // A row with up to 4 cards is a static row. A longer row scrolls sideways
@@ -16,7 +17,45 @@ function imageExists(src) {
   return fs.existsSync(path.join(process.cwd(), "public", src));
 }
 
+const CARD_CLASS =
+  "group block h-full w-[312px] flex-none border border-border bg-card sm:w-[333px]";
+const TITLE_CLASS =
+  "font-semibold text-highlight underline decoration-transparent underline-offset-4 group-hover:decoration-highlight";
+
+// A card that plays its video in place; only the title is a link.
+function VideoCard({ card, hidden, lang }) {
+  const s = t(lang);
+  return (
+    <div className={CARD_CLASS}>
+      <VideoEmbed
+        src={card.video}
+        poster={card.image}
+        title={card.title}
+        playLabel={s.playVideo}
+        note={s.videoNote}
+        className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-background"
+      />
+      <div className="px-3 py-2">
+        <p>
+          <a
+            href={card.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={hidden ? -1 : undefined}
+            className={`${TITLE_CLASS} hover:decoration-highlight`}
+          >
+            {card.title}
+            <span className="sr-only"> {s.opensNewTab}</span>
+          </a>
+        </p>
+        <p className="meta">{card.label}</p>
+      </div>
+    </div>
+  );
+}
+
 function Card({ card, hidden, lang }) {
+  if (card.video) return <VideoCard card={card} hidden={hidden} lang={lang} />;
   const s = t(lang);
   const external = /^https?:/.test(card.href) || card.href.endsWith(".pdf");
   const hasImage = imageExists(card.image);
@@ -25,7 +64,7 @@ function Card({ card, hidden, lang }) {
       href={localizeHref(lang, card.href)}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       tabIndex={hidden ? -1 : undefined}
-      className="group block h-full w-60 flex-none border border-border bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight sm:w-64"
+      className={`${CARD_CLASS} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight`}
     >
       <div className="aspect-[4/3] overflow-hidden border-b border-border bg-background">
         {hasImage ? (
@@ -48,7 +87,7 @@ function Card({ card, hidden, lang }) {
         )}
       </div>
       <div className="px-3 py-2">
-        <p className="font-semibold text-highlight underline decoration-transparent underline-offset-4 group-hover:decoration-highlight">
+        <p className={TITLE_CLASS}>
           {card.title}
           {external && <span className="sr-only"> {s.opensNewTab}</span>}
         </p>

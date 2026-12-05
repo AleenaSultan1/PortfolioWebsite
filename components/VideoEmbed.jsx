@@ -5,11 +5,18 @@ import { useState } from "react";
 // Shows a still image with a play button and only loads the video player
 // (several MB from Loom) when the visitor asks for it. Saves data on slow
 // or metered connections.
-export default function VideoEmbed({ src, poster, title, playLabel, note }) {
+export default function VideoEmbed({
+  src,
+  poster,
+  title,
+  playLabel,
+  note,
+  className = "relative mt-3 aspect-[4/3] w-full border border-border bg-card",
+}) {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className="relative mt-3 aspect-[4/3] w-full border border-border bg-card">
+    <div className={className}>
       {playing ? (
         <iframe
           src={`${src}${src.includes("?") ? "&" : "?"}autoplay=1`}
