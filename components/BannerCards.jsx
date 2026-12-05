@@ -18,7 +18,7 @@ function imageExists(src) {
 }
 
 const CARD_CLASS =
-  "group block h-full w-[285px] flex-none border-2 bg-card sm:w-[300px]";
+  "group block h-full w-[300px] flex-none border-[1.5px] bg-card sm:w-[320px]";
 const TITLE_CLASS =
   "font-semibold text-highlight underline decoration-transparent underline-offset-4 group-hover:decoration-highlight";
 
