@@ -69,7 +69,7 @@ function Row({ row, index, lang }) {
         <h2 id={headingId} className="text-xl font-semibold text-highlight">
           {row.heading}
         </h2>
-        <ul className="mt-3 flex flex-wrap gap-4">
+        <ul className="mt-3 flex flex-wrap justify-center gap-4">
           {cards.map((c, i) => (
             <li key={i}>
               <Card card={c} lang={lang} />
